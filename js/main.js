@@ -676,3 +676,36 @@ function initProModalAndLightboxTriggers() {
     });
   }
 }
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const proWaForm = document.getElementById('pro-wa-form');
+  if (!proWaForm) return;
+
+  proWaForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nome = (document.getElementById('lead-name')?.value || '').trim();
+    const whatsapp = (document.getElementById('lead-whatsapp')?.value || '').trim();
+    const clinica = (document.getElementById('lead-clinic')?.value || '').trim();
+
+    const linhas = [
+      'Olá! Gostaria de agendar uma demonstração do *TimeCare Pro Desktop (R$ 499,00 pagamento único)*.',
+      '',
+      `*Nome:* ${nome}`,
+      `*WhatsApp:* ${whatsapp}`
+    ];
+    if (clinica) {
+      linhas.push(`*Clínica / Especialidade:* ${clinica}`);
+    }
+
+    const url = 'https://wa.me/5531987955690?text=' + encodeURIComponent(linhas.join('\n'));
+    window.open(url, '_blank', 'noopener,noreferrer');
+
+    const modal = document.getElementById('lead-modal');
+    if (modal) {
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+  });
+});

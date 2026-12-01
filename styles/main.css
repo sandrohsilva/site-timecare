@@ -4423,3 +4423,118 @@ img {
     padding-bottom: 5.5rem;
   }
 }
+
+
+/* Modal & Lightbox (Pro Desktop) */
+.pro-desktop-page .modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(6px);
+}
+
+.pro-desktop-page .modal-overlay.active {
+  display: flex;
+}
+
+.pro-desktop-page .modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  background: #ffffff;
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.3);
+  border: 1px solid var(--border-card);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.pro-desktop-page .modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-card);
+  background: #f8fafc;
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pro-desktop-page .modal-close:hover {
+  background: #e2e8f0;
+}
+
+.pro-desktop-page .modal-header {
+  margin-bottom: 1.25rem;
+}
+
+.pro-desktop-page .modal-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  margin: 0.6rem 0 0.35rem;
+  color: var(--text-primary);
+}
+
+.pro-desktop-page .modal-header p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.pro-desktop-page .lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(6px);
+}
+
+.pro-desktop-page .lightbox.active {
+  display: flex;
+}
+
+.pro-desktop-page .lightbox-img {
+  max-width: 92vw;
+  max-height: 82vh;
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.pro-desktop-page .lightbox-caption {
+  color: #e2e8f0;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  text-align: center;
+  max-width: 720px;
+}
+
+.pro-desktop-page .lightbox-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 1.75rem;
+  cursor: pointer;
+}

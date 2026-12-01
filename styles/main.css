@@ -1482,6 +1482,17 @@ img {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+@media (max-width: 1120px) {
+  .pro-desktop-page .navbar-nav,
+  .pro-desktop-page .desktop-only-btn {
+    display: none;
+  }
+
+  .pro-desktop-page .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 1024px) {
   .showcase-grid,
   .showcase-grid.reverse {
@@ -3265,6 +3276,86 @@ img {
    TIMECARE PRO DESKTOP — LANDING PAGE DE ALTA CONVERSÃO (v4.0)
    ========================================================================== */
 
+.pro-desktop-page .navbar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pro-desktop-page .navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 74px;
+}
+
+.pro-desktop-page .navbar-brand {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.pro-desktop-page .navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pro-desktop-page .navbar-nav .nav-link {
+  white-space: nowrap;
+  font-size: 0.92rem;
+}
+
+.pro-desktop-page .navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.pro-desktop-page .navbar-actions .btn {
+  white-space: nowrap;
+}
+
+.pro-desktop-page .mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.pro-desktop-page .mobile-nav {
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: #ffffff;
+  border-top: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+.pro-desktop-page .mobile-nav.active,
+.pro-desktop-page .mobile-nav.open {
+  display: flex;
+}
+
+.pro-desktop-page .mobile-nav-link {
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
 .pro-desktop-page .nav-link-lite {
   color: var(--lite-color);
   font-weight: 600;
@@ -4230,6 +4321,17 @@ img {
 }
 
 /* Responsive */
+@media (max-width: 1120px) {
+  .pro-desktop-page .navbar-nav,
+  .pro-desktop-page .desktop-only-btn {
+    display: none;
+  }
+
+  .pro-desktop-page .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 1024px) {
   .pro-hero-grid,
   .spotlight-grid {

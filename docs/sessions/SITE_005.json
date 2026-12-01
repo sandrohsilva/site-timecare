@@ -1,0 +1,47 @@
+{
+  "sessao": {
+    "numero": 5,
+    "data": "2026-12-01",
+    "modulo_principal": "SITE",
+    "objetivo": "Alinhamento completo do site-timecare ao TimeCare Pro Desktop (R$ 499 único, rede local, odontograma, sem IA/TWA/SaaS) com copywriting de alta conversão e calculadora interativa de economia.",
+    "status": "concluida"
+  },
+  "delta": {
+    "arquivos_modificados": [
+      {
+        "caminho": "site-timecare/index.html",
+        "natureza": "alteracao",
+        "descricao": "Reescrita completa da página principal 100% dedicada ao TimeCare Pro Desktop (Windows + Rede Local, R$ 499,00 pagamento único, Odontograma, Calculadora de Economia SaaS vs Pro, sem IA/TWA/SaaS)."
+      },
+      {
+        "caminho": "site-timecare/styles/main.css",
+        "natureza": "alteracao",
+        "descricao": "Estilos exclusivos v4.0 para a landing page TimeCare Pro Desktop (hero, calculadora de economia, diagrama de rede local, comparativo, oferta vitalícia e barra sticky mobile)."
+      },
+      {
+        "caminho": "site-timecare/js/main.js",
+        "natureza": "alteracao",
+        "descricao": "Adicionada calculadora interativa de economia (SaaS vs TimeCare Pro) e gatilhos de modal/lightbox para a nova página desktop."
+      },
+      {
+        "caminho": "site-timecare/lite.html",
+        "natureza": "alteracao",
+        "descricao": "Alinhado link do rodapé para apontar diretamente para index.html (TimeCare Pro Desktop — R$ 499 único)."
+      }
+    ],
+    "nao_commitado": [],
+    "pendente_de_teste": []
+  },
+  "decisoes_da_sessao": [],
+  "impactos_cross_modulo": [],
+  "debito_tecnico": [],
+  "aprendizados": {
+    "o_que_nao_funciona_neste_contexto": [],
+    "dependencias_desbloqueadas": []
+  },
+  "continuidade": {
+    "intencao_em_aberto": "Validar visualmente no navegador desktop/mobile e decidir se deseja replicar a atualização para en/ e es/.",
+    "proxima_acao_esperada": "Usuário revisar a nova index.html no navegador e testar a calculadora de economia e o modal de demonstração.",
+    "contexto_para_proxima_sessao": "index.html agora é 100% dedicado ao TimeCare Pro Desktop (R$ 499 único, rede local, odontograma, sem IA/TWA/SaaS), com calculadora interativa de economia e CTAs para demonstração gratuita + WhatsApp. lite.html permanece dedicado ao TimeCare Lite Android com independência explícita."
+  }
+}

@@ -542,3 +542,137 @@ function initLanguageSwitcher() {
     });
   });
 }
+
+
+/* ==========================================================================
+   11. TimeCare Pro Desktop — Calculadora de Economia & Gatilhos de Modal/Lightbox
+   ========================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  initProEconomyCalculator();
+  initProModalAndLightboxTriggers();
+});
+
+function initProEconomyCalculator() {
+  const slider = document.getElementById('calc-pros');
+  if (!slider) return;
+
+  const prosDisplay = document.getElementById('calc-pros-display');
+  const monthlyEl = document.getElementById('calc-saas-monthly');
+  const paybackEl = document.getElementById('calc-payback');
+  const save1yEl = document.getElementById('calc-save-1y');
+  const save3yEl = document.getElementById('calc-save-3y');
+  const save5yEl = document.getElementById('calc-save-5y');
+  const detail1yEl = document.getElementById('calc-detail-1y');
+  const detail3yEl = document.getElementById('calc-detail-3y');
+  const detail5yEl = document.getElementById('calc-detail-5y');
+  const tierButtons = document.querySelectorAll('.tier-btn');
+
+  const TIMECARE_PRICE = 499;
+  let baseCost = 219;
+  let extraPerPro = 55;
+
+  const fmtBRL = (val) =>
+    'R$ ' + Math.round(val).toLocaleString('pt-BR');
+
+  function updateCalc() {
+    const pros = parseInt(slider.value, 10) || 1;
+    prosDisplay.textContent = pros === 1 ? '1 profissional' : `${pros} profissionais`;
+
+    // 1st professional included in base plan; additional pros pay extraPerPro
+    const monthlySaas = baseCost + Math.max(0, pros - 1) * extraPerPro;
+    const total1y = monthlySaas * 12;
+    const total3y = monthlySaas * 36;
+    const total5y = monthlySaas * 60;
+
+    const save1y = Math.max(0, total1y - TIMECARE_PRICE);
+    const save3y = Math.max(0, total3y - TIMECARE_PRICE);
+    const save5y = Math.max(0, total5y - TIMECARE_PRICE);
+
+    const paybackMonths = Math.max(1, Math.ceil(TIMECARE_PRICE / monthlySaas));
+
+    monthlyEl.textContent = `${fmtBRL(monthlySaas)}/mês`;
+    paybackEl.textContent =
+      paybackMonths === 1
+        ? 'O TimeCare Pro se paga no 1º mês!'
+        : `O TimeCare Pro se paga em ${paybackMonths} meses!`;
+
+    save1yEl.textContent = fmtBRL(save1y);
+    save3yEl.textContent = fmtBRL(save3y);
+    save5yEl.textContent = fmtBRL(save5y);
+
+    detail1yEl.textContent = `SaaS: ${fmtBRL(total1y)} vs TimeCare: R$ 499`;
+    detail3yEl.textContent = `SaaS: ${fmtBRL(total3y)} vs TimeCare: R$ 499`;
+    detail5yEl.textContent = `SaaS: ${fmtBRL(total5y)} vs TimeCare: R$ 499`;
+  }
+
+  slider.addEventListener('input', updateCalc);
+
+  tierButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tierButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      baseCost = parseFloat(btn.dataset.base) || 219;
+      extraPerPro = parseFloat(btn.dataset.extra) || 55;
+      updateCalc();
+    });
+  });
+
+  updateCalc();
+}
+
+function initProModalAndLightboxTriggers() {
+  const modal = document.getElementById('lead-modal');
+  const modalClose = document.getElementById('modal-close');
+  const openTriggers = document.querySelectorAll('[data-open-modal]');
+
+  if (modal && openTriggers.length) {
+    openTriggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    const closeModal = () => {
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+  }
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const triggers = document.querySelectorAll('.lightbox-trigger');
+
+  if (lightbox && lightboxImg && triggers.length) {
+    triggers.forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.getAttribute('src');
+        lightboxImg.alt = img.getAttribute('alt') || '';
+        if (lightboxCaption) {
+          lightboxCaption.textContent = img.getAttribute('data-caption') || img.getAttribute('alt') || '';
+        }
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    const closeLb = () => {
+      lightbox.classList.remove('active');
+      lightbox.setAttribute('aria-hidden', 'true');
+    };
+
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLb);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLb();
+    });
+  }
+}

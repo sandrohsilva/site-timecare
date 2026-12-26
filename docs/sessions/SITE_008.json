@@ -1,0 +1,63 @@
+{
+  "sessao": {
+    "numero": 8,
+    "data": "2026-12-26",
+    "modulo_principal": "SITE",
+    "objetivo": "Inclusão em destaque do link oficial de checkout do Hotmart (R$ 899,00) na index.html com estilos de conversão e rastreamento GA4 begin_checkout.",
+    "status": "concluida"
+  },
+  "delta": {
+    "arquivos_modificados": [
+      {
+        "caminho": "index.html",
+        "natureza": "alteracao",
+        "descricao": "Adicionados 5 CTAs em destaque para o checkout limpo do Hotmart (https://pay.hotmart.com/V109202298Y?off=s828xjfu&hotfeature=51) na navbar, menu mobile, hero, oferta (#oferta, com selo de segurança Hotmart) e barra sticky mobile, com cache-busting styles/main.css?v=4.5 e js/main.js?v=4.6."
+      },
+      {
+        "caminho": "styles/main.css",
+        "natureza": "alteracao",
+        "descricao": "Adicionados estilos para .btn-checkout (gradiente laranja de destaque), .mobile-nav-cta em coluna com gap, .hotmart-trust-note e .pro-sticky-actions responsivo."
+      },
+      {
+        "caminho": "js/main.js",
+        "natureza": "alteracao",
+        "descricao": "Adicionado evento GA4 begin_checkout (BRL, R$ 899, origem por data-checkout-source) em initTrackingAndStickyCta() para cliques nos botões [data-checkout-hotmart]."
+      }
+    ],
+    "nao_commitado": [
+      "index.html",
+      "js/main.js",
+      "styles/main.css"
+    ],
+    "pendente_de_teste": [
+      "Conferir layout da navbar desktop entre 1120px e 1366px com os 3 botões (WhatsApp, Baixar 7 dias, Comprar R$ 899)",
+      "Conferir a barra sticky mobile e o selo Hotmart na seção #oferta",
+      "Testar o redirecionamento e carregamento do checkout Hotmart em navegador real"
+    ]
+  },
+  "decisoes_da_sessao": [
+    {
+      "decisao": "Usar a URL limpa de checkout Hotmart (https://pay.hotmart.com/V109202298Y?off=s828xjfu&hotfeature=51)",
+      "motivo": "Parâmetros _hi e bid são temporários de sessão; a URL limpa foi testada e retornou HTTP 200 direto",
+      "alternativa_descartada": "Usar a URL completa com _hi e bid ou a URL de erro anterior",
+      "requer_revisao_arquitetural": false
+    },
+    {
+      "decisao": "Destacar o botão de checkout Hotmart em 5 pontos (navbar, menu mobile, hero, oferta com selo de segurança e barra sticky mobile)",
+      "motivo": "Confirmação explícita do usuário",
+      "alternativa_descartada": "Exibir o link de compra apenas na seção #oferta",
+      "requer_revisao_arquitetural": false
+    }
+  ],
+  "impactos_cross_modulo": [],
+  "debito_tecnico": [],
+  "aprendizados": {
+    "o_que_nao_funciona_neste_contexto": [],
+    "dependencias_desbloqueadas": []
+  },
+  "continuidade": {
+    "intencao_em_aberto": "Validar visualmente no navegador desktop/mobile o contraste e quebra de linha dos botões da navbar, hero, oferta e barra sticky, e decidir sobre commit/publicação.",
+    "proxima_acao_esperada": "Usuário revisar visualmente a index.html e testar o clique no botão de checkout Hotmart no navegador.",
+    "contexto_para_proxima_sessao": "A index.html do TimeCare Pro Desktop agora possui os CTAs completos de aquisição: download da avaliação gratuita de 7 dias via GitHub Releases (Windows/Linux), compra direta via checkout Hotmart (R$ 899,00 pagamento único, URL limpa sem parâmetros temporários _hi/bid) em destaque na navbar, menu mobile, hero, oferta e barra sticky, além de WhatsApp e calculadora atualizada (R$ 899 + R$ 149/estação extra)."
+  }
+}

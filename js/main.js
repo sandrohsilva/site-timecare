@@ -442,6 +442,24 @@ function initTrackingAndStickyCta() {
     });
   });
 
+  // Track Hotmart Checkout Clicks (TimeCare Pro Desktop)
+  const checkoutTriggers = document.querySelectorAll('[data-checkout-hotmart]');
+  checkoutTriggers.forEach(el => {
+    el.addEventListener('click', () => {
+      const source = el.getAttribute('data-checkout-source') || 'direct_link';
+      trackGaEvent('begin_checkout', {
+        currency: 'BRL',
+        value: 899,
+        items: [{
+          item_id: 'timecare_pro_desktop',
+          item_name: 'TimeCare Pro Desktop - Licença Vitalícia',
+          price: 899
+        }],
+        source
+      });
+    });
+  });
+
   // Sticky Mobile CTA Visibility (Supports ID and Class)
   const stickyCta = document.getElementById('sticky-mobile-cta') || document.querySelector('.sticky-mobile-cta');
   if (stickyCta) {

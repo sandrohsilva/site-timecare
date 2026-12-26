@@ -4798,3 +4798,53 @@ img {
     align-items: flex-start;
   }
 }
+
+/* Hotmart Checkout CTA & Trust Note (Pro Desktop) */
+.btn-checkout {
+  background: linear-gradient(135deg, #f04e23 0%, #ea580c 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(234, 88, 12, 0.32);
+}
+
+.btn-checkout:hover {
+  background: linear-gradient(135deg, #e04318 0%, #c2410c 100%);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(234, 88, 12, 0.42);
+}
+
+.pro-desktop-page .mobile-nav-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.pro-desktop-page .hotmart-trust-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0.25rem 0 0.85rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.pro-desktop-page .hotmart-trust-note svg {
+  color: #0f766e;
+  flex-shrink: 0;
+}
+
+.pro-sticky-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 420px) {
+  .pro-sticky-actions .btn-sm {
+    padding: 0.5rem 0.72rem;
+    font-size: 0.78rem;
+  }
+}

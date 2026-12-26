@@ -1,0 +1,62 @@
+{
+  "sessao": {
+    "numero": 7,
+    "data": "2026-12-26",
+    "modulo_principal": "SITE",
+    "objetivo": "Atualização de preço do TimeCare Pro Desktop para R$ 899,00 (+ R$ 149,00 por estação adicional em rede local), inclusão de seletor de estações e recálculo da calculadora de economia, além de correção do CTA legado na calculadora.",
+    "status": "concluida"
+  },
+  "delta": {
+    "arquivos_modificados": [
+      {
+        "caminho": "index.html",
+        "natureza": "alteracao",
+        "descricao": "Atualizado preço de venda do TimeCare Pro Desktop de R$ 499,00 para R$ 899,00 e estação adicional em rede local de R$ 99,00 para R$ 149,00 (meta tags, JSON-LD, navbar, mobile nav, hero, links WhatsApp, calculadora, odontograma, módulos, tabela comparativa, oferta, FAQ, footer e barra sticky). Adicionado slider #calc-pcs para computadores em rede local, recalculados valores iniciais da calculadora, corrigido botão legado data-open-modal=\"demo\" no rodapé da calculadora para download direto (7 dias grátis) e atualizado cache-busting js/main.js?v=4.5."
+      },
+      {
+        "caminho": "js/main.js",
+        "natureza": "alteracao",
+        "descricao": "Atualizada initProEconomyCalculator() com TIMECARE_PRICE = 899 e TIMECARE_EXTRA_PC_PRICE = 149, leitura opcional de #calc-pcs/#calc-pcs-display, recálculo dinâmico de payback, economias (1/3/5 anos) e detalhes de comparação exibindo o total de PCs quando > 1."
+      },
+      {
+        "caminho": "lite.html",
+        "natureza": "alteracao",
+        "descricao": "Atualizada referência cruzada no rodapé de R$ 499 único para R$ 899 único."
+      }
+    ],
+    "nao_commitado": [
+      "index.html",
+      "js/main.js",
+      "lite.html"
+    ],
+    "pendente_de_teste": [
+      "Conferir visualmente o novo slider de computadores (#calc-pcs) em desktop e mobile na index.html",
+      "Validar cliques no CTA da calculadora e atualização dinâmica dos valores ao mover os dois sliders"
+    ]
+  },
+  "decisoes_da_sessao": [
+    {
+      "decisao": "Incluir slider #calc-pcs (1 a 15 computadores) na calculadora somando R$ 149,00 por estação adicional ao custo total do TimeCare Pro",
+      "motivo": "Refletir com transparência o impacto real da rede local no payback e na economia frente ao SaaS",
+      "alternativa_descartada": "Manter calculadora considerando apenas 1 computador (R$ 899 fixo)",
+      "requer_revisao_arquitetural": false
+    },
+    {
+      "decisao": "Substituir botão legado do .calc-footer-cta por link direto de download da avaliação de 7 dias (data-download-windows, data-download-source=\"calculator\")",
+      "motivo": "O modal #lead-modal foi removido na sessão SITE_006",
+      "alternativa_descartada": "Manter botão legado data-open-modal=\"demo\" na calculadora",
+      "requer_revisao_arquitetural": false
+    }
+  ],
+  "impactos_cross_modulo": [],
+  "debito_tecnico": [],
+  "aprendizados": {
+    "o_que_nao_funciona_neste_contexto": [],
+    "dependencias_desbloqueadas": []
+  },
+  "continuidade": {
+    "intencao_em_aberto": "Validar visualmente a calculadora com os dois sliders no navegador desktop e mobile antes de commitar.",
+    "proxima_acao_esperada": "Usuário revisar as alterações em index.html, js/main.js e lite.html e decidir sobre commit/deploy.",
+    "contexto_para_proxima_sessao": "O TimeCare Pro Desktop está atualizado com licença principal de R$ 899,00 (pagamento único) e R$ 149,00 por estação adicional em rede local (pagamento único). A calculadora interativa em index.html agora inclui o seletor de número de computadores em rede local (#calc-pcs) além de profissionais (#calc-pros), e todos os CTAs (incluindo o da calculadora) apontam para o download da avaliação de 7 dias via GitHub Releases."
+  }
+}

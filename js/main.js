@@ -557,7 +557,9 @@ function initProEconomyCalculator() {
   const slider = document.getElementById('calc-pros');
   if (!slider) return;
 
+  const pcsSlider = document.getElementById('calc-pcs');
   const prosDisplay = document.getElementById('calc-pros-display');
+  const pcsDisplay = document.getElementById('calc-pcs-display');
   const monthlyEl = document.getElementById('calc-saas-monthly');
   const paybackEl = document.getElementById('calc-payback');
   const save1yEl = document.getElementById('calc-save-1y');
@@ -568,7 +570,8 @@ function initProEconomyCalculator() {
   const detail5yEl = document.getElementById('calc-detail-5y');
   const tierButtons = document.querySelectorAll('.tier-btn');
 
-  const TIMECARE_PRICE = 499;
+  const TIMECARE_PRICE = 899;
+  const TIMECARE_EXTRA_PC_PRICE = 149;
   let baseCost = 219;
   let extraPerPro = 55;
 
@@ -579,17 +582,28 @@ function initProEconomyCalculator() {
     const pros = parseInt(slider.value, 10) || 1;
     prosDisplay.textContent = pros === 1 ? '1 profissional' : `${pros} profissionais`;
 
+    const pcs = pcsSlider ? Math.max(1, parseInt(pcsSlider.value, 10) || 1) : 1;
+    const extraPcs = Math.max(0, pcs - 1);
+    const timecareTotal = TIMECARE_PRICE + extraPcs * TIMECARE_EXTRA_PC_PRICE;
+
+    if (pcsDisplay) {
+      pcsDisplay.textContent =
+        pcs === 1
+          ? `1 computador (${fmtBRL(timecareTotal)})`
+          : `${pcs} computadores (${fmtBRL(timecareTotal)} único)`;
+    }
+
     // 1st professional included in base plan; additional pros pay extraPerPro
     const monthlySaas = baseCost + Math.max(0, pros - 1) * extraPerPro;
     const total1y = monthlySaas * 12;
     const total3y = monthlySaas * 36;
     const total5y = monthlySaas * 60;
 
-    const save1y = Math.max(0, total1y - TIMECARE_PRICE);
-    const save3y = Math.max(0, total3y - TIMECARE_PRICE);
-    const save5y = Math.max(0, total5y - TIMECARE_PRICE);
+    const save1y = Math.max(0, total1y - timecareTotal);
+    const save3y = Math.max(0, total3y - timecareTotal);
+    const save5y = Math.max(0, total5y - timecareTotal);
 
-    const paybackMonths = Math.max(1, Math.ceil(TIMECARE_PRICE / monthlySaas));
+    const paybackMonths = Math.max(1, Math.ceil(timecareTotal / monthlySaas));
 
     monthlyEl.textContent = `${fmtBRL(monthlySaas)}/mês`;
     paybackEl.textContent =
@@ -601,12 +615,14 @@ function initProEconomyCalculator() {
     save3yEl.textContent = fmtBRL(save3y);
     save5yEl.textContent = fmtBRL(save5y);
 
-    detail1yEl.textContent = `SaaS: ${fmtBRL(total1y)} vs TimeCare: R$ 499`;
-    detail3yEl.textContent = `SaaS: ${fmtBRL(total3y)} vs TimeCare: R$ 499`;
-    detail5yEl.textContent = `SaaS: ${fmtBRL(total5y)} vs TimeCare: R$ 499`;
+    const tcLabel = extraPcs > 0 ? `${fmtBRL(timecareTotal)} (${pcs} PCs)` : fmtBRL(timecareTotal);
+    detail1yEl.textContent = `SaaS: ${fmtBRL(total1y)} vs TimeCare: ${tcLabel}`;
+    detail3yEl.textContent = `SaaS: ${fmtBRL(total3y)} vs TimeCare: ${tcLabel}`;
+    detail5yEl.textContent = `SaaS: ${fmtBRL(total5y)} vs TimeCare: ${tcLabel}`;
   }
 
   slider.addEventListener('input', updateCalc);
+  if (pcsSlider) pcsSlider.addEventListener('input', updateCalc);
 
   tierButtons.forEach((btn) => {
     btn.addEventListener('click', () => {

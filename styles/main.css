@@ -4538,3 +4538,263 @@ img {
   font-size: 1.75rem;
   cursor: pointer;
 }
+
+/* Download Platforms Row & Modal (Pro Desktop) */
+.pro-desktop-page .download-platforms-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  margin: -0.65rem 0 1.4rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.pro-desktop-page .download-platforms-row.centered {
+  justify-content: center;
+  margin: -0.15rem 0 1rem;
+}
+
+.pro-desktop-page .spotlight-cta-group .download-platforms-row {
+  margin: 0.75rem 0 0;
+}
+
+.pro-desktop-page .platforms-sep {
+  color: var(--text-muted);
+}
+
+.pro-desktop-page .release-version-pill {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.pro-desktop-page .platforms-trigger-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--primary-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.pro-desktop-page .platforms-trigger-link:hover {
+  color: var(--primary-cyan);
+}
+
+.pro-desktop-page .mobile-platforms-link {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+.pro-desktop-page .footer-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.pro-desktop-page .footer-link-btn:hover {
+  color: var(--primary-blue);
+}
+
+.pro-desktop-page .platforms-modal-content {
+  max-width: 560px;
+}
+
+.pro-desktop-page .platforms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 1.25rem 0;
+}
+
+.pro-desktop-page .platform-card {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  background: #f8fafc;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pro-desktop-page .platform-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.pro-desktop-page .platform-card.recommended {
+  border-color: rgba(13, 148, 136, 0.45);
+  background: #f0fdfa;
+}
+
+.pro-desktop-page .platform-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.pro-desktop-page .platform-icon-windows {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.pro-desktop-page .platform-icon-linux {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.pro-desktop-page .platform-icon-macos {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.pro-desktop-page .platform-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pro-desktop-page .platform-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+}
+
+.pro-desktop-page .platform-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.48rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.pro-desktop-page .platform-badge.is-recommended {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+.pro-desktop-page .platform-subtitle {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-top: 0.15rem;
+}
+
+.pro-desktop-page .platform-meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  word-break: break-all;
+}
+
+.pro-desktop-page .platform-download-btn {
+  flex-shrink: 0;
+  min-width: 84px;
+  text-align: center;
+}
+
+.pro-desktop-page .platforms-loading {
+  text-align: center;
+  padding: 1.25rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: var(--radius-md);
+}
+
+.pro-desktop-page .platforms-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: center;
+  padding: 1.15rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  background: #f8fafc;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+}
+
+.pro-desktop-page .platforms-fallback p {
+  margin: 0;
+}
+
+.pro-desktop-page .platforms-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--border-card);
+  font-size: 0.85rem;
+}
+
+.pro-desktop-page .platforms-all-releases-link {
+  color: var(--primary-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pro-desktop-page .platforms-all-releases-link:hover {
+  text-decoration: underline;
+}
+
+.pro-desktop-page .platforms-help-link {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pro-desktop-page .platforms-help-link:hover {
+  color: var(--text-primary);
+}
+
+@media (max-width: 540px) {
+  .pro-desktop-page .platform-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pro-desktop-page .platform-download-btn {
+    width: 100%;
+  }
+
+  .pro-desktop-page .platforms-modal-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -545,11 +545,12 @@ function initLanguageSwitcher() {
 
 
 /* ==========================================================================
-   11. TimeCare Pro Desktop — Calculadora de Economia & Gatilhos de Modal/Lightbox
+   11. TimeCare Pro Desktop — Calculadora de Economia, Releases & Modal/Lightbox
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
   initProEconomyCalculator();
   initProModalAndLightboxTriggers();
+  initTimeCareReleases();
 });
 
 function initProEconomyCalculator() {
@@ -621,24 +622,31 @@ function initProEconomyCalculator() {
 }
 
 function initProModalAndLightboxTriggers() {
-  const modal = document.getElementById('lead-modal');
-  const modalClose = document.getElementById('modal-close');
-  const openTriggers = document.querySelectorAll('[data-open-modal]');
+  const modal = document.getElementById('platforms-modal');
+  const modalClose = document.getElementById('platforms-modal-close');
+  const openTriggers = document.querySelectorAll('[data-open-modal="platforms"]');
+  const mobileNav = document.getElementById('mobile-nav');
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+  const closeModal = () => {
+    if (!modal) return;
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
 
   if (modal && openTriggers.length) {
     openTriggers.forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (mobileNav && mobileNav.classList.contains('active')) {
+          mobileNav.classList.remove('active');
+          if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
         modal.classList.add('active');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
       });
     });
-
-    const closeModal = () => {
-      modal.classList.remove('active');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    };
 
     if (modalClose) modalClose.addEventListener('click', closeModal);
     modal.addEventListener('click', (e) => {
@@ -651,6 +659,12 @@ function initProModalAndLightboxTriggers() {
   const lightboxCaption = document.getElementById('lightbox-caption');
   const lightboxClose = document.getElementById('lightbox-close');
   const triggers = document.querySelectorAll('.lightbox-trigger');
+
+  const closeLb = () => {
+    if (!lightbox) return;
+    lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden', 'true');
+  };
 
   if (lightbox && lightboxImg && triggers.length) {
     triggers.forEach((img) => {
@@ -665,47 +679,361 @@ function initProModalAndLightboxTriggers() {
       });
     });
 
-    const closeLb = () => {
-      lightbox.classList.remove('active');
-      lightbox.setAttribute('aria-hidden', 'true');
-    };
-
     if (lightboxClose) lightboxClose.addEventListener('click', closeLb);
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLb();
     });
   }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (modal && modal.classList.contains('active')) closeModal();
+    if (lightbox && lightbox.classList.contains('active')) closeLb();
+  });
 }
 
+function initTimeCareReleases() {
+  const winButtons = document.querySelectorAll('[data-download-windows]');
+  const platformsList = document.getElementById('platforms-list');
+  if (!winButtons.length && !platformsList) return;
 
-document.addEventListener('DOMContentLoaded', () => {
-  const proWaForm = document.getElementById('pro-wa-form');
-  if (!proWaForm) return;
+  const API_URL = 'https://api.github.com/repos/sandrohsilva/timecare_releases/releases/latest';
+  const FALLBACK_LATEST_URL = 'https://github.com/sandrohsilva/timecare_releases/releases/latest';
+  const CACHE_KEY = 'timecare_latest_release_v1';
+  const CACHE_TTL_MS = 15 * 60 * 1000;
 
-  proWaForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const nome = (document.getElementById('lead-name')?.value || '').trim();
-    const whatsapp = (document.getElementById('lead-whatsapp')?.value || '').trim();
-    const clinica = (document.getElementById('lead-clinic')?.value || '').trim();
+  const IGNORED_EXTENSIONS = ['.blockmap', '.yml', '.yaml', '.sha256', '.sig', '.asc', '.nupkg', '.json'];
 
-    const linhas = [
-      'Olá! Gostaria de agendar uma demonstração do *TimeCare Pro Desktop (R$ 499,00 pagamento único)*.',
-      '',
-      `*Nome:* ${nome}`,
-      `*WhatsApp:* ${whatsapp}`
-    ];
-    if (clinica) {
-      linhas.push(`*Clínica / Especialidade:* ${clinica}`);
+  const PLATFORM_ICONS = {
+    windows: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5L10.5 4.4V11.6H3V5.5ZM11.5 4.3L21 3V11.6H11.5V4.3ZM3 12.6H10.5V19.6L3 18.5V12.6ZM11.5 12.6H21V21L11.5 19.7V12.6Z"/></svg>',
+    linux: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><polyline points="7 9 10 12 7 15"></polyline><line x1="12" y1="15" x2="16" y2="15"></line></svg>',
+    macos: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>',
+    package: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>'
+  };
+
+  function formatBytes(bytes) {
+    if (!bytes || bytes <= 0) return '';
+    const mb = bytes / (1024 * 1024);
+    if (mb >= 1) return `${mb >= 100 ? Math.round(mb) : mb.toFixed(1)} MB`;
+    return `${Math.round(bytes / 1024)} KB`;
+  }
+
+  function trackDownload(platform, source, fileName, version) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'timecare_pro_download_click', {
+        platform,
+        source,
+        file_name: fileName || '',
+        version: version || 'latest'
+      });
+    }
+  }
+
+  function classifyAsset(asset) {
+    const name = String(asset.name || '');
+    const lower = name.toLowerCase();
+    const downloadUrl = String(asset.browser_download_url || asset.downloadUrl || '');
+    if (!name || !downloadUrl) return null;
+    if (IGNORED_EXTENSIONS.some((ext) => lower.endsWith(ext))) return null;
+
+    const base = {
+      name,
+      size: Number(asset.size || 0),
+      downloadUrl
+    };
+
+    if (lower.endsWith('.exe') || lower.endsWith('.msi')) {
+      return {
+        ...base,
+        platform: 'windows',
+        title: 'Windows',
+        subtitle: 'Instalador Windows 10/11 (64-bit)',
+        badge: 'Recomendado',
+        recommended: true,
+        order: 1,
+        icon: 'windows'
+      };
+    }
+    if (lower.endsWith('.deb')) {
+      return {
+        ...base,
+        platform: 'linux-deb',
+        title: 'Linux (Debian / Ubuntu)',
+        subtitle: 'Pacote .deb — Ubuntu, Debian, Mint (64-bit)',
+        badge: 'Linux',
+        recommended: false,
+        order: 2,
+        icon: 'linux'
+      };
+    }
+    if (lower.endsWith('.rpm')) {
+      return {
+        ...base,
+        platform: 'linux-rpm',
+        title: 'Linux (Fedora / RPM)',
+        subtitle: 'Pacote .rpm — Fedora, RHEL, openSUSE (x86_64)',
+        badge: 'Linux',
+        recommended: false,
+        order: 3,
+        icon: 'linux'
+      };
+    }
+    if (lower.endsWith('.appimage')) {
+      return {
+        ...base,
+        platform: 'linux-appimage',
+        title: 'Linux (AppImage)',
+        subtitle: 'Executável universal Linux (64-bit)',
+        badge: 'Linux',
+        recommended: false,
+        order: 4,
+        icon: 'linux'
+      };
+    }
+    if (lower.endsWith('.dmg') || lower.endsWith('.pkg')) {
+      return {
+        ...base,
+        platform: 'macos',
+        title: 'macOS',
+        subtitle: 'Instalador macOS',
+        badge: 'macOS',
+        recommended: false,
+        order: 5,
+        icon: 'macos'
+      };
+    }
+    if (lower.endsWith('.zip') || lower.endsWith('.tar.gz')) {
+      return {
+        ...base,
+        platform: 'other',
+        title: 'Outro pacote',
+        subtitle: 'Pacote compactado',
+        badge: 'Arquivo',
+        recommended: false,
+        order: 9,
+        icon: 'package'
+      };
+    }
+    return null;
+  }
+
+  function readCachedRelease() {
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.timestamp || !parsed.data) return null;
+      if (Date.now() - parsed.timestamp > CACHE_TTL_MS) return null;
+      if (!Array.isArray(parsed.data.assets) || !parsed.data.assets.length) return null;
+      return parsed.data;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeCachedRelease(data) {
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), data }));
+    } catch {
+      // sessionStorage indisponível
+    }
+  }
+
+  async function fetchLatestRelease() {
+    const cached = readCachedRelease();
+    if (cached) return cached;
+
+    try {
+      const response = await fetch(API_URL, {
+        headers: { Accept: 'application/vnd.github+json' }
+      });
+      if (!response.ok) return null;
+      const raw = await response.json();
+      const assets = Array.isArray(raw.assets)
+        ? raw.assets.map((a) => ({
+            name: a.name,
+            size: a.size,
+            downloadUrl: a.browser_download_url
+          }))
+        : [];
+      const data = {
+        tagName: raw.tag_name || 'latest',
+        releaseName: raw.name || '',
+        htmlUrl: raw.html_url || FALLBACK_LATEST_URL,
+        publishedAt: raw.published_at || '',
+        assets
+      };
+      writeCachedRelease(data);
+      return data;
+    } catch {
+      return null;
+    }
+  }
+
+  function renderFallback(container, message) {
+    container.textContent = '';
+    const box = document.createElement('div');
+    box.className = 'platforms-fallback';
+
+    const p = document.createElement('p');
+    p.textContent = message;
+
+    const link = document.createElement('a');
+    link.href = FALLBACK_LATEST_URL;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.className = 'btn btn-primary btn-sm';
+    link.textContent = 'Abrir página de downloads no GitHub';
+
+    box.appendChild(p);
+    box.appendChild(link);
+    container.appendChild(box);
+  }
+
+  function renderPlatformsList(release, classifiedAssets) {
+    if (!platformsList) return;
+    if (!release || !classifiedAssets.length) {
+      renderFallback(
+        platformsList,
+        'Os instaladores mais recentes (Windows .exe, Linux .deb e .rpm) estão disponíveis diretamente na página de releases do GitHub.'
+      );
+      return;
     }
 
-    const url = 'https://wa.me/5531987955690?text=' + encodeURIComponent(linhas.join('\n'));
-    window.open(url, '_blank', 'noopener,noreferrer');
+    platformsList.textContent = '';
+    classifiedAssets.forEach((item) => {
+      const card = document.createElement('div');
+      card.className = `platform-card${item.recommended ? ' recommended' : ''}`;
 
-    const modal = document.getElementById('lead-modal');
-    if (modal) {
-      modal.classList.remove('active');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
+      const iconWrap = document.createElement('div');
+      iconWrap.className = `platform-icon platform-icon-${item.icon}`;
+      iconWrap.innerHTML = PLATFORM_ICONS[item.icon] || PLATFORM_ICONS.package;
+
+      const info = document.createElement('div');
+      info.className = 'platform-info';
+
+      const titleRow = document.createElement('div');
+      titleRow.className = 'platform-title-row';
+
+      const titleEl = document.createElement('strong');
+      titleEl.textContent = item.title;
+      titleRow.appendChild(titleEl);
+
+      if (item.badge) {
+        const badgeEl = document.createElement('span');
+        badgeEl.className = `platform-badge${item.recommended ? ' is-recommended' : ''}`;
+        badgeEl.textContent = item.badge;
+        titleRow.appendChild(badgeEl);
+      }
+
+      const subtitleEl = document.createElement('div');
+      subtitleEl.className = 'platform-subtitle';
+      subtitleEl.textContent = item.subtitle;
+
+      const metaEl = document.createElement('div');
+      metaEl.className = 'platform-meta';
+      const formattedSize = formatBytes(item.size);
+      metaEl.textContent = formattedSize ? `${item.name} • ${formattedSize}` : item.name;
+
+      info.appendChild(titleRow);
+      info.appendChild(subtitleEl);
+      info.appendChild(metaEl);
+
+      const dlBtn = document.createElement('a');
+      dlBtn.href = item.downloadUrl;
+      dlBtn.className = `btn btn-sm platform-download-btn${item.recommended ? ' btn-primary' : ' btn-secondary'}`;
+      dlBtn.textContent = 'Baixar';
+      dlBtn.setAttribute('rel', 'noopener noreferrer');
+      dlBtn.addEventListener('click', () => {
+        trackDownload(item.platform, 'platforms_modal', item.name, release.tagName);
+        if (typeof showToast === 'function') {
+          showToast(`Download iniciado para ${item.title}!`);
+        }
+      });
+
+      card.appendChild(iconWrap);
+      card.appendChild(info);
+      card.appendChild(dlBtn);
+      platformsList.appendChild(card);
+    });
+  }
+
+  function updateVersionLabels(tagName) {
+    if (!tagName) return;
+    const modalTag = document.getElementById('platforms-release-tag');
+    if (modalTag) modalTag.textContent = tagName;
+    document.querySelectorAll('[data-release-version]').forEach((el) => {
+      el.textContent = tagName;
+    });
+  }
+
+  let resolvedRelease = null;
+  let resolvedWinAsset = null;
+  let fetchFinished = false;
+
+  const fetchPromise = fetchLatestRelease().then((release) => {
+    resolvedRelease = release;
+    const classified = release && Array.isArray(release.assets)
+      ? release.assets.map(classifyAsset).filter(Boolean).sort((a, b) => a.order - b.order)
+      : [];
+
+    resolvedWinAsset = classified.find((item) => item.platform === 'windows') || null;
+    fetchFinished = true;
+
+    if (release) {
+      updateVersionLabels(release.tagName);
     }
+
+    if (resolvedWinAsset) {
+      winButtons.forEach((btn) => {
+        btn.href = resolvedWinAsset.downloadUrl;
+        btn.removeAttribute('target');
+        btn.dataset.resolvedFile = resolvedWinAsset.name;
+      });
+    }
+
+    renderPlatformsList(release, classified);
+    return release;
   });
-});
+
+  winButtons.forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
+      const source = btn.getAttribute('data-download-source') || 'unknown';
+
+      if (fetchFinished) {
+        trackDownload(
+          'windows',
+          source,
+          resolvedWinAsset ? resolvedWinAsset.name : '',
+          resolvedRelease ? resolvedRelease.tagName : 'latest'
+        );
+        if (typeof showToast === 'function') {
+          showToast('Iniciando download da avaliação de 7 dias para Windows...');
+        }
+        return;
+      }
+
+      e.preventDefault();
+      await Promise.race([
+        fetchPromise,
+        new Promise((resolve) => setTimeout(resolve, 2500))
+      ]);
+
+      trackDownload(
+        'windows',
+        source,
+        resolvedWinAsset ? resolvedWinAsset.name : '',
+        resolvedRelease ? resolvedRelease.tagName : 'latest'
+      );
+
+      if (resolvedWinAsset && resolvedWinAsset.downloadUrl) {
+        if (typeof showToast === 'function') {
+          showToast('Iniciando download da avaliação de 7 dias para Windows...');
+        }
+        window.location.href = resolvedWinAsset.downloadUrl;
+      } else {
+        window.open(FALLBACK_LATEST_URL, '_blank', 'noopener,noreferrer');
+      }
+    });
+  });
+}

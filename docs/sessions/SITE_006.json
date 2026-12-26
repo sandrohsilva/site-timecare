@@ -1,0 +1,62 @@
+{
+  "sessao": {
+    "numero": 6,
+    "data": "2026-12-26",
+    "modulo_principal": "SITE",
+    "objetivo": "Troca dos CTAs de agendamento de demonstração na index.html para download da cópia de avaliação de 7 dias (Windows latest) via GitHub Releases com modal dinâmico de outras plataformas disponíveis.",
+    "status": "concluida"
+  },
+  "delta": {
+    "arquivos_modificados": [
+      {
+        "caminho": "index.html",
+        "natureza": "alteracao",
+        "descricao": "Substituição de todos os CTAs de demonstração (navbar, menu mobile, hero, odontograma, oferta, footer e sticky bar) pelo download direto da avaliação de 7 dias para Windows (latest), ajuste de textos/FAQ/WhatsApp/JSON-LD para Windows e Linux, cache-busting v=4.4 e substituição de #lead-modal por #platforms-modal."
+      },
+      {
+        "caminho": "js/main.js",
+        "natureza": "alteracao",
+        "descricao": "Adicionada initTimeCareReleases() consultando API pública do GitHub releases/latest (com cache sessionStorage de 15 min e fallback para /releases/latest), classificação de instaladores (.exe, .deb, .rpm, .AppImage, .dmg), renderização segura via DOM no #platforms-modal, suporte a Escape e fechamento do menu mobile, e remoção do listener morto de #pro-wa-form."
+      },
+      {
+        "caminho": "styles/main.css",
+        "natureza": "alteracao",
+        "descricao": "Adicionados estilos escopados sob .pro-desktop-page para linha de plataformas, pill de versão, link/modal de outras plataformas, cards responsivos, estados loading/fallback e rodapé do modal, usando --primary-blue e --primary-cyan."
+      }
+    ],
+    "nao_commitado": [
+      "index.html",
+      "js/main.js",
+      "styles/main.css"
+    ],
+    "pendente_de_teste": [
+      "Teste visual do modal #platforms-modal em desktop e mobile (incluindo estado carregado e fallback offline)",
+      "Clique nos botões Windows (hero, navbar, menu mobile, odontograma, oferta, sticky bar) e Linux (.deb/.rpm) no navegador"
+    ]
+  },
+  "decisoes_da_sessao": [
+    {
+      "decisao": "Resolver o instalador Windows e outras plataformas dinamicamente via API pública do GitHub (/releases/latest) com cache de 15 min em sessionStorage e fallback para /releases/latest",
+      "motivo": "Garante download sempre da versão latest sem precisar editar o site a cada nova release",
+      "alternativa_descartada": "Link estático fixo para versão V1.0.0 ou apenas link para a página de releases do GitHub",
+      "requer_revisao_arquitetural": false
+    },
+    {
+      "decisao": "Escopo restrito à index.html com substituição de todos os CTAs de demonstração para download de avaliação de 7 dias",
+      "motivo": "Confirmação explícita do usuário",
+      "alternativa_descartada": "Alterar também clinica.html, en/ e es/ ou manter modal de demonstração em parte dos CTAs",
+      "requer_revisao_arquitetural": false
+    }
+  ],
+  "impactos_cross_modulo": [],
+  "debito_tecnico": [],
+  "aprendizados": {
+    "o_que_nao_funciona_neste_contexto": [],
+    "dependencias_desbloqueadas": []
+  },
+  "continuidade": {
+    "intencao_em_aberto": "Validar visualmente no navegador desktop e mobile (hero, modal de plataformas, download direto Windows/Linux e menu mobile).",
+    "proxima_acao_esperada": "Usuário testar a index.html no navegador e decidir se deseja commitar ou replicar a mudança em outras páginas.",
+    "contexto_para_proxima_sessao": "Todos os CTAs da index.html agora apontam para o download direto da avaliação gratuita de 7 dias para Windows (latest) via GitHub Releases (sandrohsilva/timecare_releases), com modal dinâmico #platforms-modal exibindo Windows e Linux (.deb/.rpm) sempre atualizados e fallback para /releases/latest. Outras páginas (clinica.html, lite.html, salao.html, en/, es/) não foram alteradas."
+  }
+}

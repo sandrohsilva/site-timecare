@@ -46,7 +46,7 @@
     rel="stylesheet">
 
   <!-- Estilos CSS Principais -->
-  <link rel="stylesheet" href="styles/main.css?v=4.2">
+  <link rel="stylesheet" href="styles/main.css?v=4.4">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=GT-W6NLGSJX"></script>
@@ -81,7 +81,7 @@
         "@id": "https://timecare.com.br/#timecare-pro",
         "name": "TimeCare Pro Desktop",
         "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Windows",
+        "operatingSystem": "Windows, Linux",
         "description": "Software desktop 100% local com rede em tempo real para clínicas médicas, odontológicas e estéticas. Inclui odontograma, agenda multiprofissional ilimitada, prontuário eletrônico, financeiro, comissões e estoque. Licença vitalícia com pagamento único.",
         "offers": {
           "@type": "Offer",
@@ -124,13 +124,16 @@
       </nav>
 
       <div class="navbar-actions">
-        <a href="https://wa.me/5531987955690?text=Ol%C3%A1!%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20TimeCare%20Pro%20Desktop%20(R%24%20499%20%C3%BAnico)."
+        <a href="https://wa.me/5531987955690?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20TimeCare%20Pro%20Desktop%20(avalia%C3%A7%C3%A3o%207%20dias%20%2F%20licen%C3%A7a%20R%24%20499%20%C3%BAnico)."
           target="_blank" rel="noopener noreferrer" class="btn btn-wa-outline btn-sm desktop-only-btn">
           WhatsApp
         </a>
-        <button type="button" class="btn btn-primary btn-sm" data-open-modal="demo">
-          Ver Demonstração
-        </button>
+        <a href="https://github.com/sandrohsilva/timecare_releases/releases/latest"
+          target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+          data-download-windows data-download-source="navbar">
+          Baixar Avaliação (7 dias)
+        </a>
         <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -152,8 +155,14 @@
       <a href="#faq" class="mobile-nav-link">Perguntas Frequentes</a>
       <a href="lite.html" class="mobile-nav-link" style="color: var(--lite-color); font-weight: 700;">TimeCare Lite (App Android)</a>
       <div class="mobile-nav-cta">
-        <button type="button" class="btn btn-primary" style="width: 100%;" data-open-modal="demo">
-          Agendar Demonstração Gratuita
+        <a href="https://github.com/sandrohsilva/timecare_releases/releases/latest"
+          target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary" style="width: 100%;"
+          data-download-windows data-download-source="mobile_nav">
+          Baixe agora sua cópia de avaliação por 7 dias
+        </a>
+        <button type="button" class="platforms-trigger-link mobile-platforms-link" data-open-modal="platforms">
+          Ver outras plataformas disponíveis (Linux)
         </button>
       </div>
     </div>
@@ -170,7 +179,7 @@
           <div class="pro-hero-content reveal">
             <div class="pro-eyebrow">
               <span class="pulse-dot"></span>
-              Software Desktop Windows • Rede Local • Zero Mensalidade
+              Software Desktop (Windows e Linux) • Rede Local • Zero Mensalidade
             </div>
 
             <h1 class="pro-hero-title">
@@ -191,13 +200,17 @@
             </div>
 
             <div class="pro-hero-actions">
-              <button type="button" class="btn btn-primary btn-lg" data-open-modal="demo">
-                Agendar Demonstração Gratuita
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
+              <a href="https://github.com/sandrohsilva/timecare_releases/releases/latest"
+                target="_blank" rel="noopener noreferrer"
+                class="btn btn-primary btn-lg"
+                data-download-windows data-download-source="hero">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
                 </svg>
-              </button>
+                Baixe agora sua cópia de avaliação por 7 dias
+              </a>
               <a href="https://wa.me/5531987955690?text=Ol%C3%A1!%20Quero%20conhecer%20o%20TimeCare%20Pro%20Desktop%20por%20R%24%20499%2C00%20pagamento%20%C3%BAnico."
                 target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -207,11 +220,19 @@
               </a>
             </div>
 
+            <div class="download-platforms-row">
+              <span>Download direto para <strong>Windows</strong> <span class="release-version-pill" data-release-version>latest</span></span>
+              <span class="platforms-sep" aria-hidden="true">•</span>
+              <button type="button" class="platforms-trigger-link" data-open-modal="platforms">
+                Ver outras plataformas disponíveis
+              </button>
+            </div>
+
             <div class="pro-trust-strip">
               <span>✓ Profissionais ilimitados</span>
               <span>✓ Agendas ilimitadas</span>
               <span>✓ Funciona 100% offline</span>
-              <span>✓ Suporte na instalação</span>
+              <span>✓ Avaliação completa por 7 dias</span>
             </div>
           </div>
 
@@ -397,10 +418,20 @@
               <li><strong>Aprovação em 1 clique:</strong> aprovou o orçamento? O sistema já gera as parcelas no financeiro e libera o plano de tratamento.</li>
               <li><strong>Incluso na licença de R$ 499,00:</strong> sem cobrar módulo odontológico à parte.</li>
             </ul>
-            <div style="margin-top: 1.75rem;">
-              <button type="button" class="btn btn-primary" data-open-modal="demo">
-                Ver o Odontograma ao Vivo na Demonstração
-              </button>
+            <div class="spotlight-cta-group" style="margin-top: 1.75rem;">
+              <a href="https://github.com/sandrohsilva/timecare_releases/releases/latest"
+                target="_blank" rel="noopener noreferrer"
+                class="btn btn-primary"
+                data-download-windows data-download-source="odontograma">
+                Baixe agora sua cópia de avaliação por 7 dias
+              </a>
+              <div class="download-platforms-row">
+                <span>Instalador Windows <span class="release-version-pill" data-release-version>latest</span></span>
+                <span class="platforms-sep" aria-hidden="true">•</span>
+                <button type="button" class="platforms-trigger-link" data-open-modal="platforms">
+                  Outras plataformas disponíveis
+                </button>
+              </div>
             </div>
           </div>
 
@@ -674,7 +705,7 @@
           <div class="offer-badge">OFERTA LICENÇA VITALÍCIA • SEM MENSALIDADE</div>
           <h2 class="offer-title">Tenha o TimeCare Pro Desktop para sempre na sua clínica</h2>
           <p class="offer-subtitle">
-            Veja o sistema funcionando ao vivo em uma demonstração gratuita antes de decidir. Gostou? Você paga uma única vez e nossa equipe te ajuda na instalação.
+            Baixe agora e teste o sistema completo na sua clínica por 7 dias grátis antes de decidir. Gostou? Você paga uma única vez e nossa equipe te ajuda na instalação.
           </p>
 
           <div class="offer-price-block">
@@ -688,24 +719,34 @@
           </div>
 
           <ul class="offer-checklist">
-            <li>✓ Licença definitiva para sua clínica (Windows Desktop)</li>
+            <li>✓ Licença definitiva para sua clínica (Windows ou Linux Desktop)</li>
             <li>✓ Todos os módulos liberados (Agenda, Odontograma, Prontuário, Financeiro, Comissões e Estoque)</li>
             <li>✓ Profissionais e agendas <strong>ilimitados</strong> sem custo extra</li>
             <li>✓ Rede local em tempo real: 1º PC incluso + <strong>R$ 99,00 único</strong> por PC adicional</li>
-            <li>✓ <strong>Demonstração gratuita</strong> antes de comprar</li>
+            <li>✓ <strong>Cópia de avaliação gratuita por 7 dias</strong> antes de comprar</li>
             <li>✓ <strong>Suporte dedicado na instalação</strong> (incluindo configuração de rede local)</li>
           </ul>
 
           <div class="offer-actions">
-            <button type="button" class="btn btn-primary btn-xl" data-open-modal="demo">
-              Agendar Demonstração Gratuita Agora
-            </button>
-            <a href="https://wa.me/5531987955690?text=Ol%C3%A1!%20Quero%20adquirir%20ou%20ver%20a%20demonstra%C3%A7%C3%A3o%20do%20TimeCare%20Pro%20Desktop%20(R%24%20499%2C00%20%C3%BAnico)."
+            <a href="https://github.com/sandrohsilva/timecare_releases/releases/latest"
+              target="_blank" rel="noopener noreferrer"
+              class="btn btn-primary btn-xl"
+              data-download-windows data-download-source="offer">
+              Baixe agora sua cópia de avaliação por 7 dias
+            </a>
+            <a href="https://wa.me/5531987955690?text=Ol%C3%A1!%20Baixei%20ou%20quero%20conhecer%20a%20avalia%C3%A7%C3%A3o%20de%207%20dias%20do%20TimeCare%20Pro%20Desktop%20(R%24%20499%2C00%20%C3%BAnico)."
               target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-xl">
               Falar Direto no WhatsApp
             </a>
           </div>
-          <p class="offer-micro-note">Sem contrato de fidelidade. Sem cobrança recorrente no cartão. Você decide após ver o sistema funcionando.</p>
+          <div class="download-platforms-row centered">
+            <span>Download direto para <strong>Windows</strong> <span class="release-version-pill" data-release-version>latest</span></span>
+            <span class="platforms-sep" aria-hidden="true">•</span>
+            <button type="button" class="platforms-trigger-link" data-open-modal="platforms">
+              Ver outras plataformas disponíveis
+            </button>
+          </div>
+          <p class="offer-micro-note">Sem contrato de fidelidade. Sem cartão de crédito para testar. Você decide após usar o sistema por 7 dias.</p>
         </div>
       </div>
     </section>
@@ -758,17 +799,17 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>Não precisa de servidor dedicado! Qualquer computador Windows comum da sua clínica (como o PC da recepção) atua como servidor local (incluso nos R$ 499,00). Os demais computadores dos consultórios e financeiro se conectam a ele pela rede Wi-Fi ou cabo da própria clínica por uma taxa única de R$ 99,00 por PC adicional, sincronizando agenda, prontuários e caixa em tempo real.</p>
+              <p>Não precisa de servidor dedicado! Qualquer computador comum (Windows ou Linux) da sua clínica (como o PC da recepção) atua como servidor local (incluso nos R$ 499,00). Os demais computadores dos consultórios e financeiro se conectam a ele pela rede Wi-Fi ou cabo da própria clínica por uma taxa única de R$ 99,00 por PC adicional, sincronizando agenda, prontuários e caixa em tempo real.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span>Posso ver o sistema funcionando antes de comprar?</span>
+              <span>Posso testar o sistema antes de comprar?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>Com certeza! Oferecemos demonstração gratuita para você ver todas as telas — incluindo Agenda, Odontograma, Prontuário, Financeiro e Rede Local — e tirar todas as dúvidas antes de fechar.</p>
+              <p>Com certeza! Você pode baixar agora sua cópia de avaliação gratuita por 7 dias — sem cartão de crédito — para testar todas as telas na prática (Agenda, Odontograma, Prontuário, Financeiro e Rede Local) antes de adquirir a licença vitalícia. Disponível para Windows e Linux.</p>
             </div>
           </div>
 
@@ -808,7 +849,7 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>Não. O TimeCare Pro Desktop e o TimeCare Lite (Android) são produtos independentes voltados para públicos diferentes e não se conectam nem trocam informações entre si. O TimeCare Pro é focado em clínicas no Windows (com rede local), enquanto o TimeCare Lite é um app mobile para autônomos individuais.</p>
+              <p>Não. O TimeCare Pro Desktop e o TimeCare Lite (Android) são produtos independentes voltados para públicos diferentes e não se conectam nem trocam informações entre si. O TimeCare Pro é focado em clínicas no desktop (Windows e Linux, com rede local), enquanto o TimeCare Lite é um app mobile para autônomos individuais.</p>
             </div>
           </div>
         </div>
@@ -847,7 +888,8 @@
         <div class="footer-col">
           <h4>Produtos</h4>
           <ul>
-            <li><a href="index.html">TimeCare Pro Desktop (Windows)</a></li>
+            <li><a href="index.html">TimeCare Pro Desktop (Windows e Linux)</a></li>
+            <li><button type="button" class="footer-link-btn" data-open-modal="platforms">Baixar Avaliação 7 dias (Todas as plataformas)</button></li>
             <li><a href="lite.html">TimeCare Lite (App Android)</a></li>
           </ul>
         </div>
@@ -884,46 +926,45 @@
       <strong>TimeCare Pro • R$ 499 único</strong>
       <span>Zero mensalidade • Rede Local</span>
     </div>
-    <button type="button" class="btn btn-primary btn-sm" data-open-modal="demo">
-      Ver Demo Grátis
-    </button>
+    <a href="https://github.com/sandrohsilva/timecare_releases/releases/latest"
+      target="_blank" rel="noopener noreferrer"
+      class="btn btn-primary btn-sm"
+      data-download-windows data-download-source="sticky_bar">
+      Baixar (7 dias)
+    </a>
   </div>
 
   <!-- ========================================================================
-       MODAL DE DEMONSTRAÇÃO / COMPRA (FormSubmit + WhatsApp)
+       MODAL DE OUTRAS PLATAFORMAS (GitHub Releases)
        ======================================================================== -->
-  <div class="modal-overlay" id="lead-modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
-    <div class="modal-content">
-      <button type="button" class="modal-close" id="modal-close" aria-label="Fechar modal">&times;</button>
+  <div class="modal-overlay" id="platforms-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="platforms-modal-title">
+    <div class="modal-content platforms-modal-content">
+      <button type="button" class="modal-close" id="platforms-modal-close" aria-label="Fechar janela">&times;</button>
       <div class="modal-header">
-        <span class="badge badge-pro">TimeCare Pro Desktop • R$ 499 Único</span>
-        <h3 id="modal-title">Agende sua Demonstração Gratuita</h3>
-        <p>Veja o sistema funcionando ao vivo (incluindo Odontograma e Rede Local) antes de comprar.</p>
+        <span class="badge badge-pro">TimeCare Pro Desktop • Avaliação 7 dias</span>
+        <h3 id="platforms-modal-title">Outras plataformas disponíveis</h3>
+        <p>Versão mais recente: <strong id="platforms-release-tag">latest</strong> — baixe o instalador ideal para o seu sistema operacional.</p>
       </div>
 
-      <form id="pro-wa-form" class="lead-form">
-        <div class="form-group">
-          <label for="lead-name">Seu nome</label>
-          <input type="text" id="lead-name" name="nome" required placeholder="Ex: Dra. Camila Silva">
+      <div id="platforms-list" class="platforms-list" aria-live="polite">
+        <div class="platforms-loading">
+          Carregando instaladores mais recentes do GitHub...
         </div>
-
-        <div class="form-group">
-          <label for="lead-whatsapp">Seu WhatsApp</label>
-          <input type="tel" id="lead-whatsapp" name="whatsapp" required placeholder="(00) 90000-0000">
+        <div class="platforms-fallback">
+          <a href="https://github.com/sandrohsilva/timecare_releases/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            Abrir página de downloads no GitHub
+          </a>
         </div>
+      </div>
 
-        <div class="form-group">
-          <label for="lead-clinic">Nome da clínica e especialidade</label>
-          <input type="text" id="lead-clinic" name="clinica" placeholder="Ex: Clínica OdontoVida — 4 dentistas">
-        </div>
-
-        <button type="submit" class="btn btn-whatsapp btn-lg" style="width: 100%; margin-top: 0.5rem;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.109c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.781-.672-3.125-1.344-5.172-4.516-5.328-4.719-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.312.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.266.641.891 2.172.969 2.328.078.156.125.344.031.547-.094.203-.156.328-.312.5-.156.172-.328.391-.469.516-.156.141-.312.297-.141.594.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.5.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.812 2.016.953.297.141.484.219.562.344.078.125.078.719-.172 1.422z"/>
-          </svg>
-          Chamar direto no WhatsApp
-        </button>
-      </form>
+      <div class="platforms-modal-footer">
+        <a href="https://github.com/sandrohsilva/timecare_releases/releases" target="_blank" rel="noopener noreferrer" class="platforms-all-releases-link">
+          Ver todas as releases no GitHub &rarr;
+        </a>
+        <a href="https://wa.me/5531987955690?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20para%20instalar%20o%20TimeCare%20Pro%20Desktop%20(avalia%C3%A7%C3%A3o%207%20dias)." target="_blank" rel="noopener noreferrer" class="platforms-help-link">
+          Precisa de ajuda na instalação? Falar no WhatsApp
+        </a>
+      </div>
     </div>
   </div>
 
@@ -940,7 +981,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="js/main.js?v=4.3"></script>
+  <script src="js/main.js?v=4.4"></script>
 </body>
 
 </html>
